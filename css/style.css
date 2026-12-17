@@ -1,10 +1,10 @@
 :root {
-  --porcelain: #F5F9F9;
-  --enamel: #E3EFEE;
-  --deep: #0F3D44;
-  --ink: #18282B;
-  --gum: #E8776B;
-  --line: #C9DCDA;
+  --porcelain: #FDF6F5;
+  --enamel: #F8E3E3;
+  --deep: #7A1420;
+  --ink: #2B1A1B;
+  --gum: #D62839;
+  --line: #EBCDCD;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", system-ui, sans-serif;
 }
@@ -21,7 +21,7 @@ a { color: var(--deep); }
 section { padding-block: 5.5rem; }
 
 .btn { display: inline-block; font: 700 1rem var(--body); padding: 0.85rem 1.4rem; border-radius: 999px; border: 2px solid var(--deep); background: var(--deep); color: #fff; text-decoration: none; cursor: pointer; }
-.btn:hover { background: #0a2c31; }
+.btn:hover { background: #5C0E18; }
 .btn-ghost { background: transparent; color: var(--deep); }
 .btn-ghost:hover { background: var(--enamel); }
 
@@ -48,19 +48,19 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 
 .slots { background: var(--deep); color: #fff; border-radius: 28px 28px 28px 6px; padding: 2rem; position: relative; }
 .slots h2 { color: #fff; font-size: 1.5rem; margin-bottom: 0.25rem; }
-.slots .note { color: #BFD6D4; font-size: 0.95rem; margin-bottom: 1.5rem; }
-.day { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.75rem; padding-block: 0.75rem; border-top: 1px solid #2B5A61; }
+.slots .note { color: #F1C9CC; font-size: 0.95rem; margin-bottom: 1.5rem; }
+.day { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.75rem; padding-block: 0.75rem; border-top: 1px solid #9A2A35; }
 .day-name { font-weight: 700; }
 .times { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.times button { font: 700 0.95rem var(--body); padding: 0.45rem 0.8rem; border-radius: 999px; border: 1.5px solid #6E9A9C; background: transparent; color: #fff; cursor: pointer; }
+.times button { font: 700 0.95rem var(--body); padding: 0.45rem 0.8rem; border-radius: 999px; border: 1.5px solid #C7737B; background: transparent; color: #fff; cursor: pointer; }
 .times button:hover { border-color: #fff; }
-.times button[aria-pressed="true"] { background: var(--gum); border-color: var(--gum); color: var(--ink); }
+.times button[aria-pressed="true"] { background: var(--gum); border-color: var(--gum); color: #fff; }
 
 /* Treatments */
 .treatments { background: #fff; }
 .treat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
 .treat-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
-.treat-list p { grid-column: 1 / -1; margin: 0; color: #46595C; }
+.treat-list p { grid-column: 1 / -1; margin: 0; color: #5E4547; }
 .price { font-weight: 700; color: var(--deep); white-space: nowrap; }
 
 /* First visit */
@@ -68,7 +68,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .steps li { counter-increment: step; }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; border-radius: 50%; background: var(--enamel); color: var(--deep); font: 800 1.1rem var(--display); }
 .steps h3 { margin-bottom: 0.5rem; }
-.steps p { color: #46595C; }
+.steps p { color: #5E4547; }
 
 /* Visit info */
 .info { background: var(--enamel); }
@@ -88,9 +88,9 @@ label { font-weight: 700; color: var(--deep); }
 input, select, textarea { font: inherit; color: var(--ink); padding: 0.75rem 0.9rem; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; width: 100%; }
 input:focus, select:focus, textarea:focus { border-color: var(--deep); }
 textarea { min-height: 7rem; resize: vertical; }
-.form-note { grid-column: 1 / -1; font-size: 0.95rem; color: #46595C; margin: 0; }
+.form-note { grid-column: 1 / -1; font-size: 0.95rem; color: #5E4547; margin: 0; }
 
-footer { background: var(--deep); color: #BFD6D4; padding-block: 2.5rem; font-size: 0.95rem; }
+footer { background: var(--deep); color: #F1C9CC; padding-block: 2.5rem; font-size: 0.95rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 footer a { color: #fff; }
 
