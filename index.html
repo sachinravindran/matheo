@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Lane Dental — Family dentist</title>
+<meta name="description" content="Check-ups, fillings, children's dentistry and same-day emergency appointments at Harbour Lane Dental. New patients welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --porcelain: #F5F9F9;
+    --enamel: #E3EFEE;
+    --deep: #0F3D44;
+    --ink: #18282B;
+    --gum: #E8776B;
+    --line: #C9DCDA;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--porcelain); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
+  h1, h2, h3 { font-family: var(--display); color: var(--deep); line-height: 1.05; margin: 0; }
+  h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.25rem; font-weight: 700; }
+  p { margin: 0 0 1rem; max-width: 62ch; }
+  a { color: var(--deep); }
+  :focus-visible { outline: 3px solid var(--gum); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+  section { padding-block: 5.5rem; }
+
+  .btn { display: inline-block; font: 700 1rem var(--body); padding: 0.85rem 1.4rem; border-radius: 999px; border: 2px solid var(--deep); background: var(--deep); color: #fff; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: #0a2c31; }
+  .btn-ghost { background: transparent; color: var(--deep); }
+  .btn-ghost:hover { background: var(--enamel); }
+
+  /* Header */
+  header { padding-block: 1.25rem; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .logo { display: flex; align-items: center; gap: 0.6rem; font: 800 1.25rem var(--display); color: var(--deep); text-decoration: none; }
+  .logo svg { width: 30px; height: 30px; }
+  .head-actions { display: flex; align-items: center; gap: 1.25rem; }
+  .head-actions .tel { font-weight: 700; text-decoration: none; }
+
+  /* Hero */
+  .hero { padding-block: 3rem 5.5rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 4rem; align-items: end; }
+  .hero h1 { font-size: clamp(2.75rem, 6.5vw, 5.25rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 1.5rem; }
+  .hero .lede { font-size: 1.2rem; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+  .photo { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 28px 28px 28px 6px; background: var(--enamel); }
+  .hero-photo { aspect-ratio: 4 / 3; object-position: 45% 30%; }
+  .hero-media .slots { margin: -5rem 0 0 2rem; }
+  .band { aspect-ratio: 21 / 8; object-position: 30% 40%; margin-bottom: 3rem; }
+  .room { aspect-ratio: 4 / 3; margin-top: 2rem; }
+
+  .slots { background: var(--deep); color: #fff; border-radius: 28px 28px 28px 6px; padding: 2rem; position: relative; }
+  .slots h2 { color: #fff; font-size: 1.5rem; margin-bottom: 0.25rem; }
+  .slots .note { color: #BFD6D4; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .day { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.75rem; padding-block: 0.75rem; border-top: 1px solid #2B5A61; }
+  .day-name { font-weight: 700; }
+  .times { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .times button { font: 700 0.95rem var(--body); padding: 0.45rem 0.8rem; border-radius: 999px; border: 1.5px solid #6E9A9C; background: transparent; color: #fff; cursor: pointer; }
+  .times button:hover { border-color: #fff; }
+  .times button[aria-pressed="true"] { background: var(--gum); border-color: var(--gum); color: var(--ink); }
+
+  /* Treatments */
+  .treatments { background: #fff; }
+  .treat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+  .treat-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .treat-list p { grid-column: 1 / -1; margin: 0; color: #46595C; }
+  .price { font-weight: 700; color: var(--deep); white-space: nowrap; }
+
+  /* First visit */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; border-radius: 50%; background: var(--enamel); color: var(--deep); font: 800 1.1rem var(--display); }
+  .steps h3 { margin-bottom: 0.5rem; }
+  .steps p { color: #46595C; }
+
+  /* Visit info */
+  .info { background: var(--enamel); }
+  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+  .info h3 { margin-bottom: 0.75rem; }
+  .hours { border-collapse: collapse; width: 100%; }
+  .hours td { padding: 0.3rem 0; }
+  .hours td + td { text-align: right; font-weight: 700; }
+  .urgent { border-left: 4px solid var(--gum); padding-left: 1rem; }
+
+  /* Booking */
+  .book .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .field { display: grid; gap: 0.4rem; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-weight: 700; color: var(--deep); }
+  input, select, textarea { font: inherit; color: var(--ink); padding: 0.75rem 0.9rem; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: var(--deep); }
+  textarea { min-height: 7rem; resize: vertical; }
+  .form-note { grid-column: 1 / -1; font-size: 0.95rem; color: #46595C; margin: 0; }
+
+  footer { background: var(--deep); color: #BFD6D4; padding-block: 2.5rem; font-size: 0.95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  footer a { color: #fff; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .book .wrap, .treat-list, .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .treat-list { gap: 0; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    section { padding-block: 4rem; }
+  }
+  @media (max-width: 520px) {
+    .head-actions .tel { display: none; }
+    .hero-media .slots { margin: -3rem 0 0 0.75rem; padding: 1.5rem; }
+    .steps { grid-template-columns: 1fr; }
+    form { grid-template-columns: 1fr; }
+    .day { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Harbour Lane Dental home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#0F3D44" d="M16 5c-3-2.4-9-2.6-10.5 2.4-1.3 4.4 1.2 8 2 11.6.8 3.4 1.3 8 3.6 8 2.4 0 2.2-6 4.9-6s2.5 6 4.9 6c2.3 0 2.8-4.6 3.6-8 .8-3.6 3.3-7.2 2-11.6C25 2.4 19 2.6 16 5Z"/><circle cx="23.5" cy="8.5" r="3" fill="#E8776B"/></svg>
+      Harbour Lane Dental
+    </a>
+    <div class="head-actions">
+      <a class="tel" href="tel:+15550142200">(555) 014-2200</a>
+      <a class="btn" href="#book">Book a visit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Dental care that takes its time with you.</h1>
+        <p class="lede">Check-ups, fillings, children's dentistry and same-day emergency appointments on Harbour Lane. New patients are welcome, and nervous ones especially.</p>
+        <div class="ctas">
+          <a class="btn" href="#book">Book a visit</a>
+          <a class="btn btn-ghost" href="#first-visit">What happens at your first visit</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img class="photo hero-photo" src="https://images.pexels.com/photos/3881161/pexels-photo-3881161.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A smiling patient relaxing in a dental chair" width="900" height="600">
+        <div class="slots" aria-labelledby="slots-title">
+          <h2 id="slots-title">Next openings</h2>
+          <p class="note">Pick a time to add it to your booking request. We'll confirm by phone.</p>
+          <div id="slot-days"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="treatments" id="treatments">
+    <div class="wrap">
+      <h2>Treatments and prices</h2>
+      <ul class="treat-list">
+        <li><h3>Check-up and clean</h3><span class="price">from $95</span><p>A full exam, a scale and polish, and advice you can actually use at home.</p></li>
+        <li><h3>Children's dentistry</h3><span class="price">from $60</span><p>Gentle first visits, fissure sealants and fluoride for kids under 16.</p></li>
+        <li><h3>Fillings</h3><span class="price">from $140</span><p>Tooth-coloured fillings, matched to your own teeth.</p></li>
+        <li><h3>Emergency appointment</h3><span class="price">from $120</span><p>Toothache, a broken tooth or a lost filling, seen the same day.</p></li>
+        <li><h3>Whitening</h3><span class="price">from $320</span><p>Take-home trays made for your mouth, with a follow-up check.</p></li>
+        <li><h3>Crowns and bridges</h3><span class="price">from $850</span><p>Restore a damaged or missing tooth, usually over two visits.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="first-visit">
+    <div class="wrap">
+      <h2>Your first visit</h2>
+      <img class="photo band" src="https://images.pexels.com/photos/3845553/pexels-photo-3845553.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A dentist chatting with a patient before a check-up" width="1600" height="1067" loading="lazy">
+      <ol class="steps">
+        <li><h3>Arrive and settle</h3><p>Come 10 minutes early. We'll go over your medical history and any worries you have.</p></li>
+        <li><h3>Look and listen</h3><p>Your dentist checks your teeth and gums, and takes X-rays only if they're needed.</p></li>
+        <li><h3>Talk it through</h3><p>You get a plain explanation of what we found and a written price for any treatment.</p></li>
+        <li><h3>Decide in your own time</h3><p>There's no pressure to book treatment on the day. Most first visits take 45 minutes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="info" id="visit">
+    <div class="wrap">
+      <h2>Visiting us</h2>
+      <div class="info-grid">
+        <div>
+          <h3>Opening hours</h3>
+          <table class="hours">
+            <tr><td>Monday to Friday</td><td>8:00 – 18:00</td></tr>
+            <tr><td>Saturday</td><td>9:00 – 13:00</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Finding us</h3>
+          <p>12 Harbour Lane, Bayside<br>Street parking and a bike rack out front. Step-free access throughout.</p>
+          <a href="https://maps.google.com/?q=12+Harbour+Lane" rel="noopener">Open in maps</a>
+        </div>
+        <div class="urgent">
+          <h3>In pain right now?</h3>
+          <p>Call before 10:00 and we'll see you the same day. Out of hours, our phone line gives you the on-call dentist.</p>
+          <a href="tel:+15550142200"><strong>(555) 014-2200</strong></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div>
+        <h2>Book a visit</h2>
+        <p>Send your details and we'll call you within one working day to confirm. Prefer to talk? Ring <a href="tel:+15550142200">(555) 014-2200</a>.</p>
+        <img class="photo room" src="https://images.pexels.com/photos/5355921/pexels-photo-5355921.jpeg?auto=compress&cs=tinysrgb&w=900" alt="One of our treatment rooms, with blue dental chairs" width="900" height="600" loading="lazy">
+      </div>
+      <!-- shortcut: mailto opens the visitor's email app; swap the action for a booking backend or form service before launch -->
+      <form action="mailto:hello@harbourlane.example" method="post" enctype="text/plain">
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="reason">Reason for visit</label>
+          <select id="reason" name="reason">
+            <option>Check-up and clean</option><option>Children's dentistry</option><option>Fillings</option>
+            <option>Emergency appointment</option><option>Whitening</option><option>Crowns and bridges</option><option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="time">Preferred time</label><input id="time" name="time" placeholder="e.g. Tuesday morning"></div>
+        <div class="field full"><label for="notes">Anything we should know? <span style="font-weight:400">(optional)</span></label><textarea id="notes" name="notes"></textarea></div>
+        <button class="btn" type="submit">Request appointment</button>
+        <p class="form-note">We only use your details to arrange your appointment.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Harbour Lane Dental, 12 Harbour Lane, Bayside</span>
+    <span><a href="tel:+15550142200">(555) 014-2200</a> &nbsp; <a href="mailto:hello@harbourlane.example">hello@harbourlane.example</a></span>
+    <span>Photos by Andrea Piacquadio, Anna Shvets and Tima Miroshnichenko on <a href="https://www.pexels.com" rel="noopener">Pexels</a></span>
+  </div>
+</footer>
+
+<script>
+  // Next three open days from today, with times inside opening hours (Sat closes at 13:00, Sun closed).
+  const WEEKDAY = ["9:30", "12:15", "16:40"], SATURDAY = ["9:15", "11:30"];
+  function nextOpenDays(from, count) {
+    const days = [], d = new Date(from);
+    while (days.length < count) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() !== 0) days.push({ date: new Date(d), times: d.getDay() === 6 ? SATURDAY : WEEKDAY });
+    }
+    return days;
+  }
+  console.assert(nextOpenDays(new Date(2026, 11, 19), 3).every(x => x.date.getDay() !== 0), "slots must skip Sundays");
+
+  const fmt = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short" });
+  const container = document.getElementById("slot-days");
+  for (const { date, times } of nextOpenDays(new Date(), 3)) {
+    const row = document.createElement("div");
+    row.className = "day";
+    row.innerHTML = `<span class="day-name">${fmt.format(date)}</span><div class="times"></div>`;
+    for (const t of times) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = t;
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", `${fmt.format(date)} at ${t}`);
+      b.addEventListener("click", () => {
+        container.querySelectorAll("[aria-pressed=true]").forEach(x => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        document.getElementById("time").value = `${fmt.format(date)}, ${t}`;
+        document.getElementById("book").scrollIntoView();
+        document.getElementById("name").focus({ preventScroll: true });
+      });
+      row.querySelector(".times").append(b);
+    }
+    container.append(row);
+  }
+</script>
+</body>
+</html>
