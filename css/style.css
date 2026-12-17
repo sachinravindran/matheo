@@ -1,0 +1,110 @@
+:root {
+  --porcelain: #F5F9F9;
+  --enamel: #E3EFEE;
+  --deep: #0F3D44;
+  --ink: #18282B;
+  --gum: #E8776B;
+  --line: #C9DCDA;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--porcelain); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
+h1, h2, h3 { font-family: var(--display); color: var(--deep); line-height: 1.05; margin: 0; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+a { color: var(--deep); }
+:focus-visible { outline: 3px solid var(--gum); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+section { padding-block: 5.5rem; }
+
+.btn { display: inline-block; font: 700 1rem var(--body); padding: 0.85rem 1.4rem; border-radius: 999px; border: 2px solid var(--deep); background: var(--deep); color: #fff; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #0a2c31; }
+.btn-ghost { background: transparent; color: var(--deep); }
+.btn-ghost:hover { background: var(--enamel); }
+
+/* Header */
+header { padding-block: 1.25rem; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: 0.6rem; font: 800 1.25rem var(--display); color: var(--deep); text-decoration: none; }
+.logo svg { width: 30px; height: 30px; }
+.head-actions { display: flex; align-items: center; gap: 1.25rem; }
+.head-actions .tel { font-weight: 700; text-decoration: none; }
+
+/* Hero */
+.hero { padding-block: 3rem 5.5rem; }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 4rem; align-items: end; }
+.hero h1 { font-size: clamp(2.75rem, 6.5vw, 5.25rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 1.5rem; }
+.hero .lede { font-size: 1.2rem; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.photo { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 28px 28px 28px 6px; background: var(--enamel); }
+.hero-photo { aspect-ratio: 4 / 3; object-position: 45% 30%; }
+.hero-media .slots { margin: -5rem 0 0 2rem; }
+.band { aspect-ratio: 21 / 8; object-position: 30% 40%; margin-bottom: 3rem; }
+.room { aspect-ratio: 4 / 3; margin-top: 2rem; }
+
+.slots { background: var(--deep); color: #fff; border-radius: 28px 28px 28px 6px; padding: 2rem; position: relative; }
+.slots h2 { color: #fff; font-size: 1.5rem; margin-bottom: 0.25rem; }
+.slots .note { color: #BFD6D4; font-size: 0.95rem; margin-bottom: 1.5rem; }
+.day { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.75rem; padding-block: 0.75rem; border-top: 1px solid #2B5A61; }
+.day-name { font-weight: 700; }
+.times { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.times button { font: 700 0.95rem var(--body); padding: 0.45rem 0.8rem; border-radius: 999px; border: 1.5px solid #6E9A9C; background: transparent; color: #fff; cursor: pointer; }
+.times button:hover { border-color: #fff; }
+.times button[aria-pressed="true"] { background: var(--gum); border-color: var(--gum); color: var(--ink); }
+
+/* Treatments */
+.treatments { background: #fff; }
+.treat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+.treat-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.treat-list p { grid-column: 1 / -1; margin: 0; color: #46595C; }
+.price { font-weight: 700; color: var(--deep); white-space: nowrap; }
+
+/* First visit */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; border-radius: 50%; background: var(--enamel); color: var(--deep); font: 800 1.1rem var(--display); }
+.steps h3 { margin-bottom: 0.5rem; }
+.steps p { color: #46595C; }
+
+/* Visit info */
+.info { background: var(--enamel); }
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+.info h3 { margin-bottom: 0.75rem; }
+.hours { border-collapse: collapse; width: 100%; }
+.hours td { padding: 0.3rem 0; }
+.hours td + td { text-align: right; font-weight: 700; }
+.urgent { border-left: 4px solid var(--gum); padding-left: 1rem; }
+
+/* Booking */
+.book .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.field { display: grid; gap: 0.4rem; }
+.field.full { grid-column: 1 / -1; }
+label { font-weight: 700; color: var(--deep); }
+input, select, textarea { font: inherit; color: var(--ink); padding: 0.75rem 0.9rem; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; width: 100%; }
+input:focus, select:focus, textarea:focus { border-color: var(--deep); }
+textarea { min-height: 7rem; resize: vertical; }
+.form-note { grid-column: 1 / -1; font-size: 0.95rem; color: #46595C; margin: 0; }
+
+footer { background: var(--deep); color: #BFD6D4; padding-block: 2.5rem; font-size: 0.95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+footer a { color: #fff; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .book .wrap, .treat-list, .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .treat-list { gap: 0; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  section { padding-block: 4rem; }
+}
+@media (max-width: 520px) {
+  .head-actions .tel { display: none; }
+  .hero-media .slots { margin: -3rem 0 0 0.75rem; padding: 1.5rem; }
+  .steps { grid-template-columns: 1fr; }
+  form { grid-template-columns: 1fr; }
+  .day { grid-template-columns: 1fr; gap: 0.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -8,118 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --porcelain: #F5F9F9;
-    --enamel: #E3EFEE;
-    --deep: #0F3D44;
-    --ink: #18282B;
-    --gum: #E8776B;
-    --line: #C9DCDA;
-    --display: "Bricolage Grotesque", system-ui, sans-serif;
-    --body: "Atkinson Hyperlegible", system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--porcelain); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
-  h1, h2, h3 { font-family: var(--display); color: var(--deep); line-height: 1.05; margin: 0; }
-  h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
-  h3 { font-size: 1.25rem; font-weight: 700; }
-  p { margin: 0 0 1rem; max-width: 62ch; }
-  a { color: var(--deep); }
-  :focus-visible { outline: 3px solid var(--gum); outline-offset: 3px; }
-  .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
-  section { padding-block: 5.5rem; }
-
-  .btn { display: inline-block; font: 700 1rem var(--body); padding: 0.85rem 1.4rem; border-radius: 999px; border: 2px solid var(--deep); background: var(--deep); color: #fff; text-decoration: none; cursor: pointer; }
-  .btn:hover { background: #0a2c31; }
-  .btn-ghost { background: transparent; color: var(--deep); }
-  .btn-ghost:hover { background: var(--enamel); }
-
-  /* Header */
-  header { padding-block: 1.25rem; }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .logo { display: flex; align-items: center; gap: 0.6rem; font: 800 1.25rem var(--display); color: var(--deep); text-decoration: none; }
-  .logo svg { width: 30px; height: 30px; }
-  .head-actions { display: flex; align-items: center; gap: 1.25rem; }
-  .head-actions .tel { font-weight: 700; text-decoration: none; }
-
-  /* Hero */
-  .hero { padding-block: 3rem 5.5rem; }
-  .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 4rem; align-items: end; }
-  .hero h1 { font-size: clamp(2.75rem, 6.5vw, 5.25rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 1.5rem; }
-  .hero .lede { font-size: 1.2rem; }
-  .hero .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-
-  .photo { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 28px 28px 28px 6px; background: var(--enamel); }
-  .hero-photo { aspect-ratio: 4 / 3; object-position: 45% 30%; }
-  .hero-media .slots { margin: -5rem 0 0 2rem; }
-  .band { aspect-ratio: 21 / 8; object-position: 30% 40%; margin-bottom: 3rem; }
-  .room { aspect-ratio: 4 / 3; margin-top: 2rem; }
-
-  .slots { background: var(--deep); color: #fff; border-radius: 28px 28px 28px 6px; padding: 2rem; position: relative; }
-  .slots h2 { color: #fff; font-size: 1.5rem; margin-bottom: 0.25rem; }
-  .slots .note { color: #BFD6D4; font-size: 0.95rem; margin-bottom: 1.5rem; }
-  .day { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.75rem; padding-block: 0.75rem; border-top: 1px solid #2B5A61; }
-  .day-name { font-weight: 700; }
-  .times { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .times button { font: 700 0.95rem var(--body); padding: 0.45rem 0.8rem; border-radius: 999px; border: 1.5px solid #6E9A9C; background: transparent; color: #fff; cursor: pointer; }
-  .times button:hover { border-color: #fff; }
-  .times button[aria-pressed="true"] { background: var(--gum); border-color: var(--gum); color: var(--ink); }
-
-  /* Treatments */
-  .treatments { background: #fff; }
-  .treat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
-  .treat-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
-  .treat-list p { grid-column: 1 / -1; margin: 0; color: #46595C; }
-  .price { font-weight: 700; color: var(--deep); white-space: nowrap; }
-
-  /* First visit */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; }
-  .steps li { counter-increment: step; }
-  .steps li::before { content: counter(step); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; border-radius: 50%; background: var(--enamel); color: var(--deep); font: 800 1.1rem var(--display); }
-  .steps h3 { margin-bottom: 0.5rem; }
-  .steps p { color: #46595C; }
-
-  /* Visit info */
-  .info { background: var(--enamel); }
-  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
-  .info h3 { margin-bottom: 0.75rem; }
-  .hours { border-collapse: collapse; width: 100%; }
-  .hours td { padding: 0.3rem 0; }
-  .hours td + td { text-align: right; font-weight: 700; }
-  .urgent { border-left: 4px solid var(--gum); padding-left: 1rem; }
-
-  /* Booking */
-  .book .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
-  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .field { display: grid; gap: 0.4rem; }
-  .field.full { grid-column: 1 / -1; }
-  label { font-weight: 700; color: var(--deep); }
-  input, select, textarea { font: inherit; color: var(--ink); padding: 0.75rem 0.9rem; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; width: 100%; }
-  input:focus, select:focus, textarea:focus { border-color: var(--deep); }
-  textarea { min-height: 7rem; resize: vertical; }
-  .form-note { grid-column: 1 / -1; font-size: 0.95rem; color: #46595C; margin: 0; }
-
-  footer { background: var(--deep); color: #BFD6D4; padding-block: 2.5rem; font-size: 0.95rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-  footer a { color: #fff; }
-
-  @media (max-width: 860px) {
-    .hero .wrap, .book .wrap, .treat-list, .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .treat-list { gap: 0; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    section { padding-block: 4rem; }
-  }
-  @media (max-width: 520px) {
-    .head-actions .tel { display: none; }
-    .hero-media .slots { margin: -3rem 0 0 0.75rem; padding: 1.5rem; }
-    .steps { grid-template-columns: 1fr; }
-    form { grid-template-columns: 1fr; }
-    .day { grid-template-columns: 1fr; gap: 0.4rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -149,7 +38,7 @@
       </div>
 
       <div class="hero-media">
-        <img class="photo hero-photo" src="https://images.pexels.com/photos/3881161/pexels-photo-3881161.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A smiling patient relaxing in a dental chair" width="900" height="600">
+        <img class="photo hero-photo" src="images/hero-patient.jpg" alt="A smiling patient relaxing in a dental chair" width="900" height="600">
         <div class="slots" aria-labelledby="slots-title">
           <h2 id="slots-title">Next openings</h2>
           <p class="note">Pick a time to add it to your booking request. We'll confirm by phone.</p>
@@ -176,7 +65,7 @@
   <section id="first-visit">
     <div class="wrap">
       <h2>Your first visit</h2>
-      <img class="photo band" src="https://images.pexels.com/photos/3845553/pexels-photo-3845553.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A dentist chatting with a patient before a check-up" width="1600" height="1067" loading="lazy">
+      <img class="photo band" src="images/first-visit.jpg" alt="A dentist chatting with a patient before a check-up" width="1600" height="1067" loading="lazy">
       <ol class="steps">
         <li><h3>Arrive and settle</h3><p>Come 10 minutes early. We'll go over your medical history and any worries you have.</p></li>
         <li><h3>Look and listen</h3><p>Your dentist checks your teeth and gums, and takes X-rays only if they're needed.</p></li>
@@ -217,7 +106,7 @@
       <div>
         <h2>Book a visit</h2>
         <p>Send your details and we'll call you within one working day to confirm. Prefer to talk? Ring <a href="tel:+15550142200">(555) 014-2200</a>.</p>
-        <img class="photo room" src="https://images.pexels.com/photos/5355921/pexels-photo-5355921.jpeg?auto=compress&cs=tinysrgb&w=900" alt="One of our treatment rooms, with blue dental chairs" width="900" height="600" loading="lazy">
+        <img class="photo room" src="images/treatment-room.jpg" alt="One of our treatment rooms, with blue dental chairs" width="900" height="1350" loading="lazy">
       </div>
       <!-- shortcut: mailto opens the visitor's email app; swap the action for a booking backend or form service before launch -->
       <form action="mailto:hello@harbourlane.example" method="post" enctype="text/plain">
@@ -246,42 +135,6 @@
   </div>
 </footer>
 
-<script>
-  // Next three open days from today, with times inside opening hours (Sat closes at 13:00, Sun closed).
-  const WEEKDAY = ["9:30", "12:15", "16:40"], SATURDAY = ["9:15", "11:30"];
-  function nextOpenDays(from, count) {
-    const days = [], d = new Date(from);
-    while (days.length < count) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() !== 0) days.push({ date: new Date(d), times: d.getDay() === 6 ? SATURDAY : WEEKDAY });
-    }
-    return days;
-  }
-  console.assert(nextOpenDays(new Date(2026, 11, 19), 3).every(x => x.date.getDay() !== 0), "slots must skip Sundays");
-
-  const fmt = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short" });
-  const container = document.getElementById("slot-days");
-  for (const { date, times } of nextOpenDays(new Date(), 3)) {
-    const row = document.createElement("div");
-    row.className = "day";
-    row.innerHTML = `<span class="day-name">${fmt.format(date)}</span><div class="times"></div>`;
-    for (const t of times) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = t;
-      b.setAttribute("aria-pressed", "false");
-      b.setAttribute("aria-label", `${fmt.format(date)} at ${t}`);
-      b.addEventListener("click", () => {
-        container.querySelectorAll("[aria-pressed=true]").forEach(x => x.setAttribute("aria-pressed", "false"));
-        b.setAttribute("aria-pressed", "true");
-        document.getElementById("time").value = `${fmt.format(date)}, ${t}`;
-        document.getElementById("book").scrollIntoView();
-        document.getElementById("name").focus({ preventScroll: true });
-      });
-      row.querySelector(".times").append(b);
-    }
-    container.append(row);
-  }
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
